@@ -108,8 +108,21 @@ footer{padding-left:16px;padding-right:16px;background:#0f2c1f;color:#a9bdb2;tex
   <p style="text-align:center;color:var(--m)">اختار الطريقة اللي تناسبك:</p>
   <div style="text-align:center;margin-top:14px"><a class="btn" href="https://wa.me/201105772756?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%82%D8%AF%D9%85%20%D8%B3%D9%8A%D8%B1%D8%AA%D9%8A%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9" target="_blank" rel="noopener">ابعتها على واتساب</a></div>
   <div class="divider">أو ارفعها من هنا</div>
-  <iframe src="https://tally.so/embed/7X2XA9?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" data-tally-src="https://tally.so/embed/7X2XA9?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="قدّم سيرتك الذاتية | HR بالبلدي" style="border:0"></iframe>
-  <script async src="https://tally.so/widgets/embed.js"></script>
+  <form id="cvForm" class="frm" action="#" method="POST" enctype="multipart/form-data">
+   <input type="hidden" name="_subject" value="سيرة ذاتية جديدة من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
+   <div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+   <label>الاسم بالكامل *<input name="الاسم" required></label>
+   <label>رقم الموبايل *<input name="الهاتف" type="tel" inputmode="tel" required></label>
+   <label>البريد الإلكتروني *<input name="email" type="email" required></label>
+   <label>الوظيفة المطلوبة *<select name="الوظيفة" required><option value="">اختر الوظيفة</option><option>مدير إداري</option><option>مدير تسويق</option><option>مندوب بيع</option><option>مندوب تسويق</option><option>صيدلي</option><option>محاسب عام</option><option>مدير حسابات</option><option>مشرف حسابات</option><option>محاسب تكاليف</option><option>سكرتير استقبال</option><option>مصمم جرافيك</option><option>صانع محتوى</option><option>HR</option><option>أخرى</option></select></label>
+   <label>السن *<input name="السن" type="number" min="16" max="70" inputmode="numeric" required></label>
+   <label>عدد سنوات الخبرة *<input name="عدد سنوات الخبرة" type="number" min="0" max="50" inputmode="numeric" required></label>
+   <label>السيرة الذاتية (PDF أو Word، حتى 5 ميجا) *<input id="cvFile" name="attachment" type="file" accept=".pdf,.doc,.docx" required></label>
+   <p style="font-size:13px;color:var(--m);margin-top:12px">بياناتك وسيرتك بتتبعت لفريق التعيينات بس، وبتتستخدم لأغراض التوظيف فقط ومش بتتنشر أو بتتشارك مع حد. تقدر تطلب مسحها في أي وقت.</p>
+   <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin-top:5px"><span>أوافق على استخدام بياناتي لأغراض التوظيف *</span></label>
+   <button class="btn" type="submit" id="cvBtn">إرسال السيرة الذاتية</button>
+   <p id="cvMsg" role="status" style="text-align:center;margin-top:12px;font-weight:700"></p>
+  </form>
  </div>
  <div class="card" style="max-width:440px;margin:26px auto 0;text-align:center"><span class="tag">قريباً</span><h3>المرتبات</h3><p>إدارة مرتبات الموظفين للشركات: التجهيز الشهري والتقارير، من غير ما تحتاج قسم موارد بشرية كامل.</p></div>
 </div></section>
@@ -149,5 +162,19 @@ footer{padding-left:16px;padding-right:16px;background:#0f2c1f;color:#a9bdb2;tex
  <a class="btn alt" href="https://www.facebook.com/share/1LbdYojbgc/" target="_blank" rel="noopener" style="margin-top:10px">صفحتنا على فيسبوك</a>
  <p class="note" style="color:#a9bdb2">الرد خلال يوم عمل.</p>
 </div></section>
+<p style="text-align:center;margin:0;padding:10px"><a href="#" id="dashLink" style="color:#9aa8a0;font-size:12px">لوحة المتابعة</a></p>
+<dialog id="dash" style="border:0;border-radius:16px;padding:22px;max-width:520px;width:92%"><h3 style="color:var(--g)">لوحة متابعة التعيينات</h3><p><input id="dkey" type="password" placeholder="الرمز" autocomplete="off" style="padding:8px;width:60%"> <button id="dgo" style="padding:8px 14px">عرض</button> <button id="dx" style="padding:8px 14px">إغلاق</button></p><div id="dout"></div></dialog>
 <footer>© HR بالبلدي، حلول سريعة وواضحة، خدمات الموارد البشرية للشركات</footer>
+<script>
+const FS_ALIAS="085cfb00e2712b3c4e15c5e3b7e03ffa",COUNTER_URL="https://script.google.com/macros/s/AKfycbwdmBFacwzISUOXT0l_IK4RRvA04l27ZR3EsRQruJr_iV5YPxZXs-Y-FP7uG-hXKNLa/exec";
+document.getElementById("cvForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,file=document.getElementById("cvFile").files[0],m=document.getElementById("cvMsg"),b=document.getElementById("cvBtn");
+if(file&&file.size>5*1024*1024){m.style.color="#b00";m.textContent="حجم الملف أكبر من 5 ميجا. قلّله وجرب تاني.";return}
+b.disabled=true;b.textContent="جاري الإرسال...";m.textContent="";
+try{const r=await fetch("https://formsubmit.co/ajax/"+FS_ALIAS,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});const j=await r.json();if(!r.ok||String(j.success)!=="true")throw 0;f.reset();m.style.color="var(--g)";m.textContent="وصلتنا سيرتك. هنتواصل معاك لما تظهر فرصة مناسبة. شكراً!";b.textContent="تم الإرسال"}
+catch(x){m.style.color="#b00";m.textContent="حصلت مشكلة في الإرسال. جرب تاني أو ابعتها على واتساب.";b.disabled=false;b.textContent="إرسال السيرة الذاتية"}});
+const D=id=>document.getElementById(id);
+D("dashLink").onclick=e=>{e.preventDefault();D("dash").showModal()};D("dx").onclick=()=>D("dash").close();
+function bars(t,m,col){const k=Object.keys(m).filter(x=>m[x]>0||x!="غير محدد"),mx=Math.max(1,...k.map(x=>m[x]));return `<h4 style="margin:16px 0 4px">${t}</h4>`+k.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:120px;font-size:14px">${x}</span><div style="flex:1;background:#eee;border-radius:8px;height:20px"><div style="width:${m[x]/mx*100}%;background:${col};height:20px;border-radius:8px"></div></div><b style="width:30px">${m[x]}</b></div>`).join("")}
+D("dgo").onclick=async()=>{const o=D("dout");o.textContent="جارٍ التحميل...";try{const r=await fetch(COUNTER_URL+"?key="+encodeURIComponent(D("dkey").value));const d=await r.json();if(!d.ok)throw 0;const c=d.counts,n=Object.keys(c).sort((a,b)=>c[b]-c[a]);o.innerHTML=`<p><b>إجمالي السير: ${d.total}</b></p>`+bars("حسب الوظيفة",c,"#1f5c3f")+bars("حسب السن",d.ages,"#f28c28")+bars("حسب سنوات الخبرة",d.exp,"#143d2a")}catch(x){o.innerHTML='<p style="color:#b00">تعذّر التحميل. تأكد من الرمز.</p>'}};
+</script>
 </body></html>
