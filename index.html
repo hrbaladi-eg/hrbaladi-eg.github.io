@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HR بالبلدي | حلول سريعة وواضحة للموارد البشرية</title>
-<meta name="description" content="لوائح عمل وسياسات وهياكل وظيفية جاهزة للشركات الصغيرة والمتوسطة في مصر، بأسعار ثابتة وواضحة.">
+<meta name="description" content="لوائح عمل وسياسات وهياكل وظيفية جاهزة للشركات الناشئة والمتوسطة في مصر، بأسعار ثابتة وواضحة.">
 <style>html{scroll-behavior:smooth}
 :root{--g:#1f5c3f;--gd:#143d2a;--o:#f28c28;--bg:#f7f5ef;--t:#1d2a24;--m:#5b6a62}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -56,59 +56,79 @@ details p{margin-top:8px;color:var(--m)}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:#e0e0d6}
 footer{padding-left:16px;padding-right:16px;background:#0f2c1f;color:#a9bdb2;text-align:center;padding:22px 16px;font-size:14px}
 @media(max-width:760px){.g3{grid-template-columns:1fr}.hero h1{font-size:30px}.pkg.best{transform:none}header .w{flex-direction:column}nav{justify-content:center}nav a{padding:7px 14px;font-size:14px}nav a.alt{padding:5px 12px}}
-</style>
-</head>
+
+/* v8 identity */
+:root{--mint:#e6f1ea;--cream:#fbf8f1;--g2:#2a7a52}
+body{background:var(--cream)}
+header{position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#2a7a52 0,transparent 45%),linear-gradient(160deg,var(--g),var(--gd))}
+.hero .deco{position:absolute;pointer-events:none;opacity:.14}
+.hero .w{position:relative;z-index:2}
+.hero h1{font-size:44px}
+.hbadges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 26px}
+.hbadges span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 16px;font-size:15px}
+.wave{display:block;width:100%;height:48px;margin-top:-1px}
+section{padding:56px 0}
+h2{position:relative;padding-bottom:14px}
+h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--o),#f7b25c);margin:10px auto 0}
+.card{border-radius:22px;border:1px solid #e8e5da;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,61,42,.14)}
+.card.flat:hover{transform:none;box-shadow:0 2px 12px rgba(20,61,42,.08)}
+.ic{border-radius:14px 14px 14px 4px;background:linear-gradient(135deg,var(--o),#f7b25c)}
+.btn{box-shadow:0 4px 0 #c26d12;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 #c26d12}
+.btn.alt{box-shadow:none}
+.svc-tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.svc-tab{background:#fff;border:2px solid #d8e4dc;color:var(--gd);font:inherit;font-weight:800;font-size:16px;padding:10px 20px 10px 18px;border-radius:18px 18px 18px 6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.svc-tab svg{width:22px;height:22px;stroke:var(--g);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svc-tab.on{background:var(--g);color:#fff;border-color:var(--g)}
+.svc-tab.on svg{stroke:#fff}
+.panel{display:none;background:#fff;border-radius:26px 26px 26px 8px;padding:30px;box-shadow:0 6px 24px rgba(20,61,42,.1);border-top:6px solid var(--o)}
+.panel.on{display:block}
+.panel h3{color:var(--gd);font-size:24px;margin-bottom:6px}
+.panel .lead{color:var(--m);margin-bottom:16px}
+.pts{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:12px 0 20px}
+.pts li{padding-right:28px;position:relative}
+.pts li::before{content:"\2713";position:absolute;right:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--mint);color:var(--g);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;line-height:1}
+.sub-tabs{display:flex;gap:8px;margin:16px 0}
+.sub-tab{flex:1;background:var(--mint);border:0;color:var(--gd);font:inherit;font-weight:800;padding:11px 8px;border-radius:12px;cursor:pointer}
+.sub-tab.on{background:var(--gd);color:#fff}
+.sp{display:none}.sp.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{background:var(--mint);border:1px solid #cfe2d6;color:var(--gd);font:inherit;font-size:14px;font-weight:700;padding:5px 14px;border-radius:99px;cursor:pointer}
+.chip:hover,.chip.on{background:var(--o);border-color:var(--o);color:#1b1206}
+.frm textarea{width:100%;padding:10px 14px;border:1px solid #d8d8cf;border-radius:10px;font-family:inherit;font-size:16px;min-height:80px}
+.frm .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.frm input:focus,.frm select:focus,.frm textarea:focus{outline:2px solid var(--o);border-color:var(--o)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+.opts label{display:flex!important;align-items:center;gap:6px;margin:0!important;font-weight:400!important}
+.opts input{width:auto!important}
+.box{background:var(--cream);border-radius:18px;padding:20px;margin-top:10px;border:1px dashed #cfd9d2}
+.alt-bg{background:var(--mint)}
+.cta{background:linear-gradient(160deg,var(--gd),#0f2c1f)}
+@media(max-width:760px){.pts,.frm .two{grid-template-columns:1fr}.hero h1{font-size:31px}.panel{padding:20px}.svc-tab{font-size:14px;padding:8px 14px}header{position:static}}
+</style></head>
 <body>
 <header><div class="w">
  <div class="logo"><svg viewBox="0 0 64 64"><path d="M8 10h48a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H30L16 58V46H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#1f5c3f" stroke="#fff" stroke-width="2"/><path d="M18 27l8 8 14-14" fill="none" stroke="#f28c28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>HR بالبلدي</div>
- <nav><a href="#why">ليه محتاجنا</a><a href="#pkgs">الباقات</a><a href="#hire">التعيينات</a><a href="#how">إزاي بنشتغل</a><a href="#faq">أسئلة</a><a class="alt" href="#contact">تواصل معنا</a></nav>
+ <nav><a href="#services">خدمات الموارد البشرية</a><a href="#pkgs">الباقات</a><a href="#how">إزاي بنشتغل</a><a href="#faq">أسئلة</a><a class="alt" href="#contact">تواصل معنا</a></nav>
 </div></header>
-
-<div class="hero"><div class="w">
- <h1>موارد بشرية <span>سريعة وواضحة</span><br>لشركتك الصغيرة والمتوسطة</h1>
- <p>لوائح عمل، سياسات، هياكل ووصف وظيفي ونماذج جاهزة، بسعر ثابت معروف من الأول، ومظبوطة على احتياج شركتك.</p>
- <a class="btn" href="#contact">اطلب استشارة مجانية</a><a class="btn alt" href="#pkgs">شوف الباقات</a>
-</div></div>
-
-<section id="why"><div class="w">
- <h2>ليه شركتك محتاجة ده دلوقتي؟</h2>
- <p class="sub">لوائح كتير لسه قديمة، وناس كتير بتدير شركتها من غير نظام مكتوب.</p>
- <div class="grid g3">
-  <div class="card"><div class="ic">١</div><h3>لوائح قديمة</h3><p>لائحة تنظيم العمل والجزاءات لازم تتراجع عشان متبقاش سبب في نزاع مع موظف.</p></div>
-  <div class="card"><div class="ic">٢</div><h3>مفيش نظام</h3><p>شركات صغيرة كتير بتدير الناس بالمزاج: من غير هيكل ولا وصف وظيفي ولا نماذج موحدة.</p></div>
-  <div class="card"><div class="ic">٣</div><h3>الاستشاري غالي</h3><p>الشركات الكبيرة بتسعّر لحجمها. إحنا بنقدم باقات بسعر ثابت تناسب الشركة الصغيرة.</p></div>
- </div>
-</div></section>
-
-<section id="pkgs" class="alt-bg"><div class="w">
- <h2>الباقات</h2>
- <p class="sub">سعر ثابت، مقدم 50% وباقي المبلغ عند التسليم.</p>
- <div class="grid g3">
-  <div class="card pkg"><h3>الأساسية</h3><div class="price">3,500 <small>جنيه</small></div>
-   <ul><li>الهيكل التنظيمي</li><li>وصف وظيفي لحد 5 وظائف</li><li>نماذج الموارد البشرية الأساسية</li></ul><a class="btn" href="#contact">اطلبها</a></div>
-  <div class="card pkg best"><span class="tag">الأكثر طلباً</span><h3>المتوسطة</h3><div class="price">8,000 <small>جنيه</small></div>
-   <ul><li>كل اللي في الأساسية</li><li>لائحة تنظيم العمل</li><li>لائحة الجزاءات</li><li>دليل السياسات والإجراءات</li><li>وصف وظيفي لحد 10 وظائف</li></ul><a class="btn" href="#contact">اطلبها</a></div>
-  <div class="card pkg"><h3>الكاملة</h3><div class="price">15,000 <small>جنيه</small></div>
-   <ul><li>كل اللي في المتوسطة</li><li>مؤشرات الأداء KPIs</li><li>تقارير الإدارات</li><li>أولوية في التنفيذ</li></ul><a class="btn" href="#contact">اطلبها</a></div>
- </div>
- <p class="note">مدة التنفيذ حسب حجم الشركة، غالباً من أسبوعين لشهر. النماذج المكتوبة مرجع إداري ومش بديل عن استشارة محامي في النزاعات القضائية.</p>
-</div></section>
-
-<section id="hire"><div class="w">
- <h2>التعيينات</h2>
- <p class="sub">من إعلان الوظيفة لحد القايمة النهائية، وإنت بس بتختار.</p>
- <div class="grid g3">
-  <div class="card"><div class="ic">١</div><h3>الإعلان والاستقبال</h3><p>بنكتب إعلان الوظيفة بشكل واضح، وننشره في القنوات المناسبة، ونستقبل طلبات المتقدمين.</p></div>
-  <div class="card"><div class="ic">٢</div><h3>الفرز والمقابلات</h3><p>بنفرز السير الذاتية على معايير متفق عليها، ونعمل مقابلات أولية مع المرشحين المناسبين.</p></div>
-  <div class="card"><div class="ic">٣</div><h3>القايمة النهائية</h3><p>بتوصلك قايمة قصيرة بأحسن المرشحين مع ملاحظات واضحة على كل واحد، وإنت تقرر وتعيّن.</p></div>
- </div>
- <p class="note">السعر بيتحدد حسب عدد الوظايف ومستواها، وبتاخد عرض سعر ثابت قبل ما نبدأ.</p>
- <div class="card" style="max-width:560px;margin:26px auto 0">
-  <h3 style="text-align:center;margin-bottom:4px">قدّم سيرتك الذاتية</h3>
-  <p style="text-align:center;color:var(--m)">اختار الطريقة اللي تناسبك:</p>
-  <div style="text-align:center;margin-top:14px"><a class="btn" href="https://wa.me/201105772756?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%82%D8%AF%D9%85%20%D8%B3%D9%8A%D8%B1%D8%AA%D9%8A%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9" target="_blank" rel="noopener">ابعتها على واتساب</a></div>
-  <div class="divider">أو ارفعها من هنا</div>
-  <form id="cvForm" class="frm" action="#" method="POST" enctype="multipart/form-data">
+<div class="hero"><svg class="deco" style="left:-60px;top:-60px;width:320px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="3"/></svg><svg class="deco" style="right:-30px;bottom:-30px;width:280px" viewBox="0 0 64 64"><path d="M18 27l8 8 14-14" fill="none" stroke="#f28c28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="w"><h1>خدمات موارد بشرية <span>سريعة وواضحة</span><br>لشركتك الناشئة والمتوسطة</h1>
+<div class="hbadges"><span>التعيينات</span><span>اللوائح والنظم</span><span>المرتبات</span><span>الهيكل والوصف الوظيفي</span><span>تقييم الأداء</span></div>
+<p>سعر ثابت معروف من الأول، ومظبوط على احتياج شركتك.</p><a class="btn" href="#services">اختار خدمتك</a><a class="btn alt" href="#pkgs">شوف الباقات</a></div></div>
+<svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 0C240 48 480 48 720 24S1200 -8 1440 24V0z" fill="#143d2a"/></svg>
+<section id="services"><div class="w"><h2>خدمات الموارد البشرية</h2><p class="sub">اختار الخدمة، واملا الطلب، وإحنا بنتواصل معاك.</p>
+<div class="svc-tabs"><button class="svc-tab on" data-p="hire"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6"/><path d="M17 8v6M14 11h6"/></svg>التعيينات</button><button class="svc-tab" data-p="rules"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>اللوائح والنظم</button><button class="svc-tab" data-p="pay"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></svg>المرتبات</button><button class="svc-tab" data-p="org"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>الهيكل والوصف الوظيفي</button><button class="svc-tab" data-p="kpi"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>تقييم الأداء KPIs</button></div><div class="panel on" id="p-hire"><h3>التعيينات</h3><p class="lead">من إعلان الوظيفة لحد القايمة النهائية، وإنت بس بتختار.</p>
+<ul class="pts"><li>كتابة إعلان وظيفة واضح</li><li>استقبال الطلبات وفرز السير الذاتية</li><li>مقابلات أولية مع المرشحين</li><li>قايمة قصيرة بملاحظات على كل مرشح</li></ul>
+<div class="sub-tabs"><button class="sub-tab on" data-s="co">شركة محتاجة موظفين</button><button class="sub-tab" data-s="cv">باحث عن وظيفة</button></div>
+<div class="sp on" id="sp-co"><form class="frm reqf" id="f-hire" action="#" method="POST"><input type="hidden" name="_subject" value="طلب خدمة جديد من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><input type="hidden" name="الخدمة" value="التعيينات - شركة محتاجة موظفين">
+<div class="two"><label>اسم الشركة *<input name="اسم الشركة" required></label><label>الاسم *<input name="الاسم" required></label></div>
+<div class="two"><label>رقم الموبايل *<input name="الهاتف" type="tel" inputmode="tel" required></label><label>البريد الإلكتروني<input name="email" type="email"></label></div>
+<div class="two"><label>الوظيفة المطلوبة *<input name="الوظيفة المطلوبة" required placeholder="مثال: محاسب عام"></label><label>عدد المطلوبين<input name="العدد" type="number" min="1" max="500" inputmode="numeric"></label></div><div class="two"><label>مكان العمل<input name="مكان العمل" placeholder="المدينة أو المنطقة"></label><label>الراتب المتوقع (اختياري)<input name="الراتب المتوقع"></label></div><label>عدد الموظفين<select name="حجم الشركة"><option value="">اختر</option><option>أقل من 10</option><option>10 - 50</option><option>51 - 200</option><option>أكثر من 200</option></select></label><label>ملاحظات أو تفاصيل إضافية<textarea name="ملاحظات"></textarea></label>
+<p style="font-size:13px;color:var(--m);margin-top:10px">البيانات بتوصل لفريقنا بس ومش بتتشارك مع حد. بنرد عليك ونحدد معاك مكالمة قصيرة وعرض بسعر ثابت.</p>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin-top:5px"><span>أوافق على استخدام البيانات للتواصل معايا بخصوص الطلب.</span></label><button class="btn" type="submit">ابعت طلب التعيين</button><p class="msg" role="status" style="text-align:center;margin-top:12px;font-weight:700"></p></form><p class="note" style="margin-top:10px">السعر بيتحدد حسب عدد الوظايف ومستواها، وبتاخد عرض سعر ثابت قبل ما نبدأ.</p></div>
+<div class="sp" id="sp-cv"><p class="lead" style="margin-bottom:6px">اختار الوظيفة اللي تناسبك وارفع سيرتك الذاتية:</p><div class="chips"><button type="button" class="chip" data-job="مدير إداري">مدير إداري</button><button type="button" class="chip" data-job="مدير تسويق">مدير تسويق</button><button type="button" class="chip" data-job="مندوب بيع">مندوب بيع</button><button type="button" class="chip" data-job="مندوب تسويق">مندوب تسويق</button><button type="button" class="chip" data-job="صيدلي">صيدلي</button><button type="button" class="chip" data-job="محاسب عام">محاسب عام</button><button type="button" class="chip" data-job="مدير حسابات">مدير حسابات</button><button type="button" class="chip" data-job="مشرف حسابات">مشرف حسابات</button><button type="button" class="chip" data-job="محاسب تكاليف">محاسب تكاليف</button><button type="button" class="chip" data-job="سكرتير استقبال">سكرتير استقبال</button><button type="button" class="chip" data-job="مصمم جرافيك">مصمم جرافيك</button><button type="button" class="chip" data-job="صانع محتوى">صانع محتوى</button><button type="button" class="chip" data-job="HR">HR</button></div>
+<div class="box"><div style="text-align:center"><a class="btn" href="https://wa.me/201105772756?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%82%D8%AF%D9%85%20%D8%B3%D9%8A%D8%B1%D8%AA%D9%8A%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9" target="_blank" rel="noopener">ابعتها على واتساب</a></div><div class="divider">أو ارفعها من هنا</div><form id="cvForm" class="frm" action="#" method="POST" enctype="multipart/form-data">
    <input type="hidden" name="_subject" value="سيرة ذاتية جديدة من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
    <div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
    <label>الاسم بالكامل *<input name="الاسم" required></label>
@@ -122,11 +142,40 @@ footer{padding-left:16px;padding-right:16px;background:#0f2c1f;color:#a9bdb2;tex
    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin-top:5px"><span>أوافق على استخدام بياناتي لأغراض التوظيف *</span></label>
    <button class="btn" type="submit" id="cvBtn">إرسال السيرة الذاتية</button>
    <p id="cvMsg" role="status" style="text-align:center;margin-top:12px;font-weight:700"></p>
-  </form>
+  </form></div></div></div><div class="panel" id="p-rules"><h3>اللوائح والنظم</h3><p class="lead">لوائح وسياسات مكتوبة بوضوح ومظبوطة على نشاط شركتك.</p><ul class="pts"><li>لائحة تنظيم العمل</li><li>لائحة الجزاءات</li><li>دليل السياسات والإجراءات</li><li>نماذج الموارد البشرية الموحدة</li></ul><p class="note" style="text-align:right;margin-bottom:10px">النماذج المكتوبة مرجع إداري ومش بديل عن استشارة محامي في النزاعات القضائية.</p><form class="frm reqf" id="f-rules" action="#" method="POST"><input type="hidden" name="_subject" value="طلب خدمة جديد من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><input type="hidden" name="الخدمة" value="اللوائح والنظم">
+<div class="two"><label>اسم الشركة *<input name="اسم الشركة" required></label><label>الاسم *<input name="الاسم" required></label></div>
+<div class="two"><label>رقم الموبايل *<input name="الهاتف" type="tel" inputmode="tel" required></label><label>البريد الإلكتروني<input name="email" type="email"></label></div>
+<label>اختار اللي محتاجه</label><div class="opts"><label><input type="checkbox" name="المطلوب" value="لائحة تنظيم العمل">لائحة تنظيم العمل</label><label><input type="checkbox" name="المطلوب" value="لائحة الجزاءات">لائحة الجزاءات</label><label><input type="checkbox" name="المطلوب" value="سياسات وإجراءات">سياسات وإجراءات</label><label><input type="checkbox" name="المطلوب" value="نماذج موحدة">نماذج موحدة</label><label><input type="checkbox" name="المطلوب" value="مراجعة لوائح موجودة">مراجعة لوائح موجودة</label></div><label>عدد الموظفين<select name="حجم الشركة"><option value="">اختر</option><option>أقل من 10</option><option>10 - 50</option><option>51 - 200</option><option>أكثر من 200</option></select></label><label>ملاحظات أو تفاصيل إضافية<textarea name="ملاحظات"></textarea></label>
+<p style="font-size:13px;color:var(--m);margin-top:10px">البيانات بتوصل لفريقنا بس ومش بتتشارك مع حد. بنرد عليك ونحدد معاك مكالمة قصيرة وعرض بسعر ثابت.</p>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin-top:5px"><span>أوافق على استخدام البيانات للتواصل معايا بخصوص الطلب.</span></label><button class="btn" type="submit">ابعت الطلب</button><p class="msg" role="status" style="text-align:center;margin-top:12px;font-weight:700"></p></form></div><div class="panel" id="p-pay"><h3>المرتبات</h3><p class="lead">تجهيز مرتبات الموظفين شهريًا بشكل منظم وواضح.</p><ul class="pts"><li>هيكل المرتبات والبدلات</li><li>تجهيز كشف المرتبات الشهري</li><li>الحوافز والخصومات حسب سياسة شركتك</li><li>تقارير شهرية للإدارة</li></ul><form class="frm reqf" id="f-pay" action="#" method="POST"><input type="hidden" name="_subject" value="طلب خدمة جديد من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><input type="hidden" name="الخدمة" value="المرتبات">
+<div class="two"><label>اسم الشركة *<input name="اسم الشركة" required></label><label>الاسم *<input name="الاسم" required></label></div>
+<div class="two"><label>رقم الموبايل *<input name="الهاتف" type="tel" inputmode="tel" required></label><label>البريد الإلكتروني<input name="email" type="email"></label></div>
+<label>بتحسبوا المرتبات إزاي دلوقتي؟<select name="الطريقة الحالية"><option value="">اختر</option><option>Excel</option><option>برنامج مرتبات</option><option>يدوي</option><option>لسه مفيش نظام</option></select></label><label>اختار اللي محتاجه</label><div class="opts"><label><input type="checkbox" name="المطلوب" value="هيكل مرتبات وبدلات">هيكل مرتبات وبدلات</label><label><input type="checkbox" name="المطلوب" value="كشف مرتبات شهري">كشف مرتبات شهري</label><label><input type="checkbox" name="المطلوب" value="حوافز وخصومات">حوافز وخصومات</label><label><input type="checkbox" name="المطلوب" value="تقارير">تقارير</label></div><label>عدد الموظفين<select name="حجم الشركة"><option value="">اختر</option><option>أقل من 10</option><option>10 - 50</option><option>51 - 200</option><option>أكثر من 200</option></select></label><label>ملاحظات أو تفاصيل إضافية<textarea name="ملاحظات"></textarea></label>
+<p style="font-size:13px;color:var(--m);margin-top:10px">البيانات بتوصل لفريقنا بس ومش بتتشارك مع حد. بنرد عليك ونحدد معاك مكالمة قصيرة وعرض بسعر ثابت.</p>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin-top:5px"><span>أوافق على استخدام البيانات للتواصل معايا بخصوص الطلب.</span></label><button class="btn" type="submit">ابعت الطلب</button><p class="msg" role="status" style="text-align:center;margin-top:12px;font-weight:700"></p></form></div><div class="panel" id="p-org"><h3>الهيكل والوصف الوظيفي</h3><p class="lead">كل وظيفة واضحة، وكل شخص عارف مسؤوليته.</p><ul class="pts"><li>هيكل تنظيمي مكتوب ومرسوم</li><li>وصف وظيفي لكل وظيفة</li><li>مستويات وخطوط تقارير واضحة</li><li>مواصفات المرشح لكل وظيفة</li></ul><form class="frm reqf" id="f-org" action="#" method="POST"><input type="hidden" name="_subject" value="طلب خدمة جديد من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><input type="hidden" name="الخدمة" value="الهيكل والوصف الوظيفي">
+<div class="two"><label>اسم الشركة *<input name="اسم الشركة" required></label><label>الاسم *<input name="الاسم" required></label></div>
+<div class="two"><label>رقم الموبايل *<input name="الهاتف" type="tel" inputmode="tel" required></label><label>البريد الإلكتروني<input name="email" type="email"></label></div>
+<label>عدد الوظائف المطلوب وصفها<input name="عدد الوظائف" type="number" min="1" max="200" inputmode="numeric"></label><label>عدد الموظفين<select name="حجم الشركة"><option value="">اختر</option><option>أقل من 10</option><option>10 - 50</option><option>51 - 200</option><option>أكثر من 200</option></select></label><label>ملاحظات أو تفاصيل إضافية<textarea name="ملاحظات"></textarea></label>
+<p style="font-size:13px;color:var(--m);margin-top:10px">البيانات بتوصل لفريقنا بس ومش بتتشارك مع حد. بنرد عليك ونحدد معاك مكالمة قصيرة وعرض بسعر ثابت.</p>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin-top:5px"><span>أوافق على استخدام البيانات للتواصل معايا بخصوص الطلب.</span></label><button class="btn" type="submit">ابعت الطلب</button><p class="msg" role="status" style="text-align:center;margin-top:12px;font-weight:700"></p></form></div><div class="panel" id="p-kpi"><h3>تقييم الأداء KPIs</h3><p class="lead">مؤشرات أداء بسيطة تقدر تقيس بيها شغل فريقك.</p><ul class="pts"><li>مؤشرات أداء لكل وظيفة أو قسم</li><li>نموذج تقييم دوري</li><li>تقارير أداء الإدارات</li><li>ربط التقييم بالحوافز</li></ul><form class="frm reqf" id="f-kpi" action="#" method="POST"><input type="hidden" name="_subject" value="طلب خدمة جديد من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><input type="hidden" name="الخدمة" value="تقييم الأداء KPIs">
+<div class="two"><label>اسم الشركة *<input name="اسم الشركة" required></label><label>الاسم *<input name="الاسم" required></label></div>
+<div class="two"><label>رقم الموبايل *<input name="الهاتف" type="tel" inputmode="tel" required></label><label>البريد الإلكتروني<input name="email" type="email"></label></div>
+<label>مين محتاج تقييمه؟<select name="النطاق"><option value="">اختر</option><option>كل الموظفين</option><option>قسم معين</option><option>المبيعات</option><option>مش متأكد</option></select></label><label>عدد الموظفين<select name="حجم الشركة"><option value="">اختر</option><option>أقل من 10</option><option>10 - 50</option><option>51 - 200</option><option>أكثر من 200</option></select></label><label>ملاحظات أو تفاصيل إضافية<textarea name="ملاحظات"></textarea></label>
+<p style="font-size:13px;color:var(--m);margin-top:10px">البيانات بتوصل لفريقنا بس ومش بتتشارك مع حد. بنرد عليك ونحدد معاك مكالمة قصيرة وعرض بسعر ثابت.</p>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="موافقة" value="نعم" required style="width:auto;margin-top:5px"><span>أوافق على استخدام البيانات للتواصل معايا بخصوص الطلب.</span></label><button class="btn" type="submit">ابعت الطلب</button><p class="msg" role="status" style="text-align:center;margin-top:12px;font-weight:700"></p></form></div></div></section>
+<section id="pkgs" class="alt-bg"><div class="w">
+ <h2>الباقات</h2>
+ <p class="sub">سعر ثابت، مقدم 50% وباقي المبلغ عند التسليم.</p>
+ <div class="grid g3">
+  <div class="card pkg"><h3>الأساسية</h3><div class="price">3,500 <small>جنيه</small></div>
+   <ul><li>الهيكل التنظيمي</li><li>وصف وظيفي لحد 5 وظائف</li><li>نماذج الموارد البشرية الأساسية</li></ul><a class="btn" href="#contact">اطلبها</a></div>
+  <div class="card pkg best"><span class="tag">الأكثر طلباً</span><h3>المتوسطة</h3><div class="price">8,000 <small>جنيه</small></div>
+   <ul><li>كل اللي في الأساسية</li><li>لائحة تنظيم العمل</li><li>لائحة الجزاءات</li><li>دليل السياسات والإجراءات</li><li>وصف وظيفي لحد 10 وظائف</li></ul><a class="btn" href="#contact">اطلبها</a></div>
+  <div class="card pkg"><h3>الكاملة</h3><div class="price">15,000 <small>جنيه</small></div>
+   <ul><li>كل اللي في المتوسطة</li><li>مؤشرات الأداء KPIs</li><li>تقارير الإدارات</li><li>أولوية في التنفيذ</li></ul><a class="btn" href="#contact">اطلبها</a></div>
  </div>
- <div class="card" style="max-width:440px;margin:26px auto 0;text-align:center"><span class="tag">قريباً</span><h3>المرتبات</h3><p>إدارة مرتبات الموظفين للشركات: التجهيز الشهري والتقارير، من غير ما تحتاج قسم موارد بشرية كامل.</p></div>
+ <p class="note">مدة التنفيذ حسب حجم الشركة، غالباً من أسبوعين لشهر. النماذج المكتوبة مرجع إداري ومش بديل عن استشارة محامي في النزاعات القضائية.</p>
 </div></section>
-
 <section id="how"><div class="w">
  <h2>إزاي بنشتغل؟</h2><p class="sub">أربع خطوات بسيطة.</p>
  <div class="steps" style="max-width:640px;margin:0 auto">
@@ -136,7 +185,6 @@ footer{padding-left:16px;padding-right:16px;background:#0f2c1f;color:#a9bdb2;tex
   <div class="step"><b>التسليم النهائي</b><br>ملفات Word وPDF جاهزة للطباعة والاستخدام، وتدفع باقي المبلغ.</div>
  </div>
 </div></section>
-
 <section class="alt-bg"><div class="w">
  <h2>هدية: قائمة فحص سريعة للائحة العمل</h2>
  <p class="sub">اسأل نفسك قبل أي حاجة:</p>
@@ -145,7 +193,6 @@ footer{padding-left:16px;padding-right:16px;background:#0f2c1f;color:#a9bdb2;tex
   <p style="margin-top:10px;color:var(--m)">لو جاوبت "لا" على اتنين أو أكتر، كلمنا.</p>
  </div>
 </div></section>
-
 <section id="faq"><div class="w" style="max-width:760px">
  <h2>أسئلة شائعة</h2><p class="sub"></p>
  <details><summary>هل الخدمة لشركات داخل مصر بس؟</summary><p>أيوه، حالياً بنخدم الشركات داخل مصر.</p></details>
@@ -154,7 +201,6 @@ footer{padding-left:16px;padding-right:16px;background:#0f2c1f;color:#a9bdb2;tex
  <details><summary>هل التعيينات سعرها ثابت زي الباقات؟</summary><p>لا، لأن كل وظيفة مختلفة في المستوى والعدد. بعد مكالمة قصيرة بتاخد عرض بسعر ثابت قبل ما نبدأ.</p></details>
  <details><summary>هل أنتم بديل للمحامي؟</summary><p>لا. بنجهز المستندات الإدارية. أي نزاع قانوني محتاج محامي.</p></details>
 </div></section>
-
 <section id="contact" class="cta"><div class="w">
  <h2>خلينا نظبط الموارد البشرية في شركتك</h2>
  <p>ابعتلنا رسالة والاستشارة الأولى مجانية.</p>
@@ -176,5 +222,12 @@ const D=id=>document.getElementById(id);
 D("dashLink").onclick=e=>{e.preventDefault();D("dash").showModal()};D("dx").onclick=()=>D("dash").close();
 function bars(t,m,col){const k=Object.keys(m).filter(x=>m[x]>0||x!="غير محدد"),mx=Math.max(1,...k.map(x=>m[x]));return `<h4 style="margin:16px 0 4px">${t}</h4>`+k.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin:6px 0"><span style="width:120px;font-size:14px">${x}</span><div style="flex:1;background:#eee;border-radius:8px;height:20px"><div style="width:${m[x]/mx*100}%;background:${col};height:20px;border-radius:8px"></div></div><b style="width:30px">${m[x]}</b></div>`).join("")}
 D("dgo").onclick=async()=>{const o=D("dout");o.textContent="جارٍ التحميل...";try{const r=await fetch(COUNTER_URL+"?key="+encodeURIComponent(D("dkey").value));const d=await r.json();if(!d.ok)throw 0;const c=d.counts,n=Object.keys(c).sort((a,b)=>c[b]-c[a]);o.innerHTML=`<p><b>إجمالي السير: ${d.total}</b></p>`+bars("حسب الوظيفة",c,"#1f5c3f")+bars("حسب السن",d.ages,"#f28c28")+bars("حسب سنوات الخبرة",d.exp,"#143d2a")}catch(x){o.innerHTML='<p style="color:#b00">تعذّر التحميل. تأكد من الرمز.</p>'}};
+
+document.querySelectorAll(".svc-tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".svc-tab,.panel").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById("p-"+b.dataset.p).classList.add("on")});
+document.querySelectorAll(".sub-tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sub-tab,.sp").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById("sp-"+b.dataset.s).classList.add("on")});
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const s=document.querySelector("#cvForm select");s.value=c.dataset.job;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on")});
+document.querySelectorAll(".reqf").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const m=f.querySelector(".msg"),b=f.querySelector("button[type=submit]"),t=b.textContent;b.disabled=true;b.textContent="جاري الإرسال...";m.textContent="";
+try{const fd=new FormData(f);const r=await fetch("https://formsubmit.co/ajax/"+FS_ALIAS,{method:"POST",body:fd,headers:{Accept:"application/json"}});const j=await r.json();if(!r.ok||String(j.success)!=="true")throw 0;f.reset();m.style.color="var(--g)";m.textContent="وصلنا طلبك. هنتواصل معاك قريب. شكراً!";b.textContent="تم الإرسال"}
+catch(x){m.style.color="#b00";m.textContent="حصلت مشكلة في الإرسال. جرب تاني أو كلمنا على واتساب.";b.disabled=false;b.textContent=t}}));
 </script>
 </body></html>
