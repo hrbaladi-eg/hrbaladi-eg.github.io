@@ -108,6 +108,16 @@ body{
 .verdict{margin:10px 0 0;font-size:12.5px;line-height:1.55;background:var(--o2);border-radius:10px;padding:9px 11px;color:#6B4416}
 .verdict b{color:#8A4E12}
 
+.lockbox{border:0;border-radius:18px;padding:20px;width:88%;max-width:340px;box-shadow:0 18px 50px rgba(23,33,28,.28);font-family:inherit;direction:rtl}
+.lockbox::backdrop{background:rgba(23,33,28,.45)}
+.lockbox h3{margin:0 0 12px;font-size:17px;color:var(--g)}
+.lockbox input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-family:inherit;font-size:17px;text-align:center;letter-spacing:2px}
+.lockbox input:focus{outline:none;border-color:var(--g3);box-shadow:0 0 0 4px rgba(31,91,63,.10)}
+.lockmsg{margin:10px 0 0;font-size:13px;font-weight:700;color:#A33B18;text-align:center}
+.lockbtns{display:flex;gap:8px;margin-top:14px}
+.btn-lock{flex:1;height:46px;border:0;border-radius:12px;background:var(--g);color:#fff;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn-cancel{flex:0 0 auto;height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--mut);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+
 /* notes */
 .notes{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
 .admin-tag{display:inline-block;margin:0 0 10px;font-size:11px;font-weight:800;color:#8A4E12;background:var(--o2);border:1px solid #F3D3AE;border-radius:99px;padding:3px 10px}
@@ -211,10 +221,21 @@ footer b{color:var(--g)}
     </a>
   </section>
 
+  <dialog id="lock" class="lockbox">
+    <form id="lockform" method="dialog">
+      <h3>رمز الدخول</h3>
+      <input id="lockcode" type="password" autocomplete="off" placeholder="الرمز">
+      <p id="lockmsg" class="lockmsg" hidden></p>
+      <div class="lockbtns">
+        <button type="submit" class="btn-lock">افتح</button>
+        <button type="button" id="lockcancel" class="btn-cancel">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
   <footer>
     <b>HR بالبلدي</b> · حلول سريعة وواضحة<br>
-    الحاسبة دي أداة تقدير، النتيجة بتتغير حسب أرقامك.<br>
-    <a href="https://hrbaladi-eg.github.io/" style="color:var(--g);font-weight:700;text-decoration:none">ارجع لخدمات HR بالبلدي</a>
+    الحاسبة دي أداة تقدير، النتيجة بتتغير حسب أرقامك.
   </footer>
 
 </div>
@@ -318,26 +339,69 @@ footer b{color:var(--g)}
     render(v, calc(v));
   }
 
-  var NOTES =
-    '<span class="admin-tag">ظاهر ليك لوحدك — الزوار مش بيشوفوا القسم ده</span>' +
-    '<h2>الحساب مبني على إيه؟</h2>' +
-    '<ul>' +
-      '<li><b>المرتب المدفوع</b> = المرتب الشهري × عدد شهور بقاء الموظف.</li>' +
-      '<li><b>الإعلان والتوظيف</b> = اللي دخلته، مرة واحدة.</li>' +
-      '<li><b>التدريب</b> = 30% من مرتب شهور التدريب، تقدير لوقت المدرب والمواد.</li>' +
-      '<li><b>الشغل الضايع</b> = نص إنتاجية خلال شهور التدريب، وشهر فراغ بعد المشي لحد ما بديل يبدأ وينتج.</li>' +
-      '<li>المرتب السنوي = المرتب الشهري × 12.</li>' +
-      '<li>المراجع بتقول إن التوظيف الغلط بيكلف <b>من 30% لـ 50% من المرتب السنوي</b>، وده من غير أثر اضطراب الفريق وفقدان العملاء.</li>' +
-      '<li>الأرقام تقديرية للتوضيح، مش فاتورة. كل شركة وكل وظيفة ليها ظروفها.</li>' +
-    '</ul>';
+  /* القسم الداخلي: مشفّر AES-GCM، مفتاحه مشتق من رمز لوحة المتابعة. */
+  var LOCK = { s: "p3wN/vMY+1d0V1ZDaEPQGQ==", i: "Q+O7WuTjUK4391JH", c: "1rujvxZm9vknmKlyCWgPFnAfn+RUVIrwqlk+WE/Nz18yRwumEgLCpNnF1yTMUhU/iT1vMD1EnF4M387xWBgX0fxXbHIMx8wVQmubiCvpy5wZe4xcNoaWRVJag78yqzWP+bUBgGvTpvsrnuP9UviYm1XIku4QIY3qnXISlToiT6/JP4z6dCzjumN2pEl4qATH0xSW99abkXoYWL37FO+6vffYhZ3gXt6HMzKGwURmG/dh9YJApiPsbina/vB37TCwgqV0AC3LcnuSNCXVWhxv8UNvlhtIcLCNAE67DJIDQIwcodVVIRx8GxFvN9q8WJkxPXtTnmARaVNen71QJdXJERzIzalGgI/drysI5FT6Zu/P0mp3sDKt/SKzj7HMzPsC77yUwbbDtvXrgVBMQpnw76OHfAH8ojbD8EzkPGJq97JmYU2RurYAAuFqyXZJQjHHPjxnf8sqgVT5+IeRZgqrZRoqZitCmvGGt41CG2PqkFkHBLHNGnVpfD4KdAyDlYcVfp/UHqr6f0KU4Z7QtZUn2iRxUzESB/VuwpE9YT1PebWdfpDsdr5L17HsKzuK1sRSvuAzFkQX3o/zALWHZW7jeeuapMCUcPcWlJfHqSCFh3kkrVDVTFmmKGWLJD0k4IE7FNDPbfzynBq/w0ZI1I6yrT2PGXkd+FbraQ/aiim9nuBB61reziBAAc6J7TJBNKSfyWDVlBN3LLmepdCke7jenlCafeaTwikna22kJ+O2ihSoLspeJx4Ac/b9Tjt8RIbf2K8KLXqbqlKJfB4v4S9F4ix1c5R/9cZOkNcgRDqvxDWNYcXuLEh0bpdvTD104sPfRlhwerwNrDl4t+BVh4u2acrjjbXRoMbqHxiCDynnqHnhniJD4BfH0mKmT/m4p9z99eEXiNHLpJnHTrVGrwy+vBg2UZH9ywQ3vPrailbHkI2BZ64MsNOpIkWUa5SHmHTYsVfRMZ49BdSf35y9+cbRws+X72BDKbHE+hWVgSrUrenHFfr/EiyrPB4XfmFm1Kp2EhPf5UXfn+/fFo7p6k5rGWP/urIiWLcFOp7bhAuvKSnFln19mIinWq8fvB5XnQwhqaKOGEbnu0JN9w+Opw9kdQuMCcOIM8dJB8Ah0hzw92henpKKuYCwlUoTWwQLytRU1EOAwi5jDqcBuvl2C0LvPMcqlF+Qgb4nBRGZ+CFeUhf02uRScyGcnceCqTTyIGknJmiO0H94U92VXJedKc2kY702toDb01NPai1WiLpMbTSfyaT9Z6fkHlhgVk5nSXoq6aZBvQLlx9bwG+oBZMeOxPwW9VH2S5IE+mU=" };
 
-  try {
-    if (new URLSearchParams(window.location.search).get('admin') === '1') {
-      var n = $('notes');
-      n.innerHTML = NOTES;
-      n.hidden = false;
-    }
-  } catch (e) {}
+  function b64d(str){
+    var bin = atob(str), out = new Uint8Array(bin.length);
+    for (var k = 0; k < bin.length; k++) out[k] = bin.charCodeAt(k);
+    return out;
+  }
+
+  async function decryptNotes(code){
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey(
+      { name:'PBKDF2', salt: b64d(LOCK.s), iterations: 200000, hash:'SHA-256' },
+      base, { name:'AES-GCM', length:256 }, false, ['decrypt']
+    );
+    var pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: b64d(LOCK.i) }, key, b64d(LOCK.c));
+    return new TextDecoder().decode(pt);
+  }
+
+  var taps = 0, tapTimer = null;
+  var logo = document.querySelector('.brand .logo');
+  if (logo) {
+    logo.addEventListener('click', function(){
+      taps++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(function(){ taps = 0; }, 1200);
+      if (taps >= 3) { taps = 0; openLock(); }
+    });
+  }
+
+  function openLock(){
+    var d = $('lock');
+    if (!d) return;
+    $('lockmsg').hidden = true;
+    $('lockcode').value = '';
+    if (typeof d.showModal === 'function') { try { d.showModal(); } catch(e) { d.setAttribute('open',''); } }
+    else d.setAttribute('open','');
+    setTimeout(function(){ $('lockcode').focus(); }, 60);
+  }
+
+  var lockForm = $('lockform');
+  if (lockForm) {
+    lockForm.addEventListener('submit', async function(ev){
+      ev.preventDefault();
+      var code = $('lockcode').value.trim();
+      var msg = $('lockmsg');
+      if (!code) { msg.textContent = 'اكتب الرمز الأول.'; msg.hidden = false; return; }
+      msg.textContent = 'بيفتح...'; msg.hidden = false;
+      try {
+        var html = await decryptNotes(code);
+        var n = $('notes');
+        n.innerHTML = html;
+        n.hidden = false;
+        $('lock').close();
+        n.scrollIntoView({ behavior:'smooth', block:'start' });
+      } catch (e) {
+        msg.textContent = 'الرمز غلط. جرّب تاني.';
+        msg.hidden = false;
+      }
+    });
+    $('lockcancel').addEventListener('click', function(){ $('lock').close(); });
+  }
 
   $('calc').addEventListener('submit', run);
 
