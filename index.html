@@ -107,6 +107,16 @@ h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;back
 .alt-bg{background:var(--mint)}
 .cta{background:linear-gradient(160deg,var(--gd),#0f2c1f)}
 @media(max-width:760px){.pts,.frm .two{grid-template-columns:1fr}.hero h1{font-size:31px}.panel{padding:20px}.svc-tab{font-size:14px;padding:8px 14px}header{position:static}}
+
+.toolcard{display:flex;align-items:center;gap:12px;background:#f1f7f3;border:1px solid #d7e4db;border-right:5px solid var(--o);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--t);margin:16px 0 18px;transition:transform .15s,box-shadow .15s}
+.toolcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,61,42,.12)}
+.toolcard .tc-ic{width:44px;height:44px;border-radius:12px;background:var(--g);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.toolcard .tc-ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toolcard .tc-tx{flex:1;min-width:150px}
+.toolcard b{display:block;color:var(--gd);font-size:17px;margin-bottom:2px}
+.toolcard i{display:block;font-style:normal;color:var(--m);font-size:14px;line-height:1.6}
+.toolcard .tc-go{flex:0 0 auto;background:var(--o);color:#1b1206;font-weight:800;font-size:14px;padding:9px 18px;border-radius:99px;text-align:center}
+@media(max-width:560px){.toolcard{flex-wrap:wrap}.toolcard .tc-go{width:100%}}
 </style></head>
 <body>
 <header><div class="w">
@@ -120,6 +130,11 @@ h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;back
 <section id="services"><div class="w"><h2>خدمات الموارد البشرية</h2><p class="sub">اختار الخدمة، واملا الطلب، وإحنا بنتواصل معاك.</p>
 <div class="svc-tabs"><button class="svc-tab on" data-p="hire"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6"/><path d="M17 8v6M14 11h6"/></svg>التعيينات</button><button class="svc-tab" data-p="rules"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>اللوائح والنظم</button><button class="svc-tab" data-p="pay"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></svg>المرتبات</button><button class="svc-tab" data-p="org"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>الهيكل والوصف الوظيفي</button><button class="svc-tab" data-p="kpi"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>تقييم الأداء KPIs</button></div><div class="panel on" id="p-hire"><h3>التعيينات</h3><p class="lead">من إعلان الوظيفة لحد القايمة النهائية، وإنت بس بتختار.</p>
 <ul class="pts"><li>كتابة إعلان وظيفة واضح</li><li>استقبال الطلبات وفرز السير الذاتية</li><li>مقابلات أولية مع المرشحين</li><li>قايمة قصيرة بملاحظات على كل مرشح</li></ul>
+<a class="toolcard" href="hiring-cost.html">
+<span class="tc-ic"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 11h3M8 15h3M8 19h3M14.5 12.5v5M12 15h5"/></svg></span>
+<span class="tc-tx"><b>حاسبة تكلفة التوظيف الغلط</b><i>دخّل ٤ أرقام وشوف بالجنيه اللي بتخسره لما موظف مايكملش. أداة مجانية بتفتح على الموبايل.</i></span>
+<span class="tc-go">جرّبها</span>
+</a>
 <div class="sub-tabs"><button class="sub-tab on" data-s="co">شركة محتاجة موظفين</button><button class="sub-tab" data-s="cv">باحث عن وظيفة</button></div>
 <div class="sp on" id="sp-co"><form class="frm reqf" id="f-hire" action="#" method="POST"><input type="hidden" name="_subject" value="طلب خدمة جديد من موقع HR بالبلدي"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><div style="display:none" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div><input type="hidden" name="الخدمة" value="التعيينات - شركة محتاجة موظفين">
 <div class="two"><label>اسم الشركة *<input name="اسم الشركة" required></label><label>الاسم *<input name="الاسم" required></label></div>
