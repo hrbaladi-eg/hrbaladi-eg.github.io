@@ -137,17 +137,55 @@ body{
 footer{margin-top:22px;text-align:center;font-size:11.5px;color:#96A29B;line-height:1.7}
 footer b{color:var(--g)}
 @media (min-width:430px){.wrap{padding-top:26px}.hero h1{font-size:32px}}
+
+/* ===== v9: site design pass (background + glass header + site footer) ===== */
+html{background:#FAF7F1}
+body{background:transparent}
+#hrbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#fbf8f1 0%,#f7f5ef 55%,#f0eee4 100%)}
+#hrbg .hrbg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(31,92,63,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(31,92,63,.55) 1px,transparent 1px);background-size:240px 150px;opacity:.05}
+#hrbg .hrbg-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2.4vw;padding:0 2vw}
+#hrbg .hrbg-bars i{flex:1 1 0;min-width:0;height:var(--h,45%);border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(72,90,80,.13),rgba(72,90,80,.02));transform-origin:bottom;transform:scaleY(.7);animation:hrbgBar var(--d,11s) cubic-bezier(.45,0,.55,1) var(--dl,0s) infinite alternate;will-change:transform}
+@keyframes hrbgBar{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#hrbg .hrbg-bars i{animation:none}}
+@media(max-width:560px){#hrbg .hrbg-bars{gap:3.4vw;padding:0 3vw}#hrbg .hrbg-bars i{border-radius:9px 9px 0 0}#hrbg .hrbg-bars i:nth-child(n+9){display:none}#hrbg .hrbg-grid{opacity:.04}}
+header#nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid rgba(31,92,63,.14);box-shadow:0 6px 24px -14px rgba(20,61,42,.45);padding:8px 0}
+header#nav .hwrap{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.nlogo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;line-height:1;white-space:nowrap}
+.nlogo .logo{width:38px;height:38px;font-size:14px;margin:0}
+.nt{display:flex;flex-direction:column;gap:3px;font-weight:800;font-size:17px;color:var(--g)}
+.nt i{font-style:normal;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.2px}
+.nlinks{display:flex;gap:4px;flex:1;justify-content:center}
+.nlinks a{display:inline-block;color:#3d4a43;text-decoration:none;font-weight:700;font-size:15px;padding:8px 13px;border-radius:10px;transition:background .2s,color .2s}
+.nlinks a:hover{color:var(--g);background:rgba(31,92,63,.09)}
+.nact{display:flex;align-items:center;gap:10px}
+.ncta{background:linear-gradient(135deg,var(--o),#f7b25c);color:#1b1206;border-radius:12px;font-weight:800;text-decoration:none;padding:10px 18px;font-size:14.5px;white-space:nowrap;box-shadow:0 8px 20px -12px rgba(242,140,40,.85);transition:transform .2s}
+.ncta:hover{transform:translateY(-2px)}
+@media(max-width:760px){
+ header#nav{padding:8px 0}
+ .nlinks{display:none}
+ .ncta{padding:9px 13px;font-size:13px}
+ .nt{font-size:15.5px}
+ .nlogo .logo{width:34px;height:34px}
+}
+.wrap{padding-top:22px;flex:1}
+body{display:flex;flex-direction:column;min-height:100vh}
+footer.sfoot{position:relative;z-index:2;margin-top:34px;background:linear-gradient(160deg,#143d2a,#0f2c1f);color:rgba(255,255,255,.72);padding:24px 16px}
+.sfoot-in{max-width:460px;margin:0 auto;text-align:center;font-size:13px;line-height:1.8}
+.sfoot-b{font-size:14.5px;color:#fff;margin-bottom:4px}
+.sfoot-b b{font-weight:800}
+.sfoot-n{font-size:12.5px;color:rgba(255,255,255,.6)}
+.sfoot-l{display:inline-block;margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 16px;border-radius:12px;transition:background .2s}
+.sfoot-l:hover{background:rgba(255,255,255,.18)}
 </style>
 </head>
 <body>
+<div id="hrbg" aria-hidden="true"><div class="hrbg-grid"></div><div class="hrbg-bars"><i style="--h:34%;--d:11s;--dl:-2s"></i><i style="--h:52%;--d:9.5s;--dl:-4.5s"></i><i style="--h:41%;--d:13s;--dl:-1s"></i><i style="--h:66%;--d:10.5s;--dl:-6s"></i><i style="--h:47%;--d:12s;--dl:-3s"></i><i style="--h:58%;--d:9s;--dl:-7.5s"></i><i style="--h:30%;--d:14s;--dl:-5s"></i><i style="--h:63%;--d:10s;--dl:-8s"></i><i style="--h:44%;--d:11.5s;--dl:-2.5s"></i><i style="--h:55%;--d:9.8s;--dl:-6.5s"></i><i style="--h:36%;--d:12.5s;--dl:-4s"></i><i style="--h:60%;--d:10.8s;--dl:-9s"></i><i style="--h:49%;--d:13.5s;--dl:-3.5s"></i><i style="--h:28%;--d:9.2s;--dl:-7s"></i></div></div>
+<header id="nav"><div class="hwrap">
+ <a class="nlogo" href="index.html" aria-label="HR بالبلدي - الصفحة الرئيسية"><span class="logo">HR</span><span class="nt">HR بالبلدي<i>حلول سريعة وواضحة</i></span></a>
+ <nav class="nlinks" aria-label="أقسام الموقع"><a href="index.html">الخدمات والباقات</a><a href="index.html#how">إزاي بنشتغل</a><a href="index.html#faq">أسئلة</a></nav>
+ <div class="nact"><a class="ncta" href="https://wa.me/201067314123?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%20%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D8%BA%D9%84%D8%B7" target="_blank" rel="noopener">تواصل معنا</a></div>
+</div></header>
 <div class="wrap">
-
-  <header class="brand">
-    <a class="brand-l" href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit">
-      <div class="logo">HR</div>
-      <div class="brand-t"><b>HR بالبلدي</b><i>حلول سريعة وواضحة</i></div>
-    </a>
-  </header>
 
   <section class="hero">
     <h1>حاسبة تكلفة <em>التوظيف الغلط</em></h1>
@@ -236,13 +274,13 @@ footer b{color:var(--g)}
     </form>
   </dialog>
 
-  <footer>
-    <b>HR بالبلدي</b> · حلول سريعة وواضحة<br>
-    الحاسبة دي أداة تقدير، النتيجة بتتغير حسب أرقامك.
-    <div style="margin-top:10px"><a href="index.html" style="color:#1F5B3F;font-weight:800;text-decoration:none">الموقع الرئيسي: الخدمات والباقات ←</a></div>
-  </footer>
-
 </div>
+
+<footer class="sfoot"><div class="sfoot-in">
+ <div class="sfoot-b"><b>HR بالبلدي</b> · حلول سريعة وواضحة</div>
+ <div class="sfoot-n">الحاسبة دي أداة تقدير، النتيجة بتتغير حسب أرقامك.</div>
+ <a class="sfoot-l" href="index.html">الموقع الرئيسي: الخدمات والباقات ←</a>
+</div></footer>
 <script>
 (function(){
   "use strict";
