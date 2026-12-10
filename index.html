@@ -123,7 +123,7 @@ h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;back
 /* ===== v9: design pass — same treatment as comatrecompany.github.io ===== */
 :root{--g1:#1f5c3f;--g2:#2a7a52;--ink:#1d2a24;--ink2:#3d4a43;--line:rgba(31,92,63,.14)}
 html{background:#fbf8f1}
-body{background:transparent}
+body{background:linear-gradient(180deg,#fbf8f1 0%,#f7f5ef 55%,#f0eee4 100%) fixed}
 #services,#pkgs,#how,#faq,#contact{scroll-margin-top:86px}
 /* animated gray chart-bar page background */
 #hrbg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#fbf8f1 0%,#f7f5ef 55%,#f0eee4 100%)}
@@ -256,21 +256,38 @@ a.frow:hover .fk{color:#ffc98a}
  .cfinline .go{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:12.5px;white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){.cfab-in,.cfab-in:before,.cfinline{animation:none}}
-</style></head>
+</style><style>.hero h1 span::after{content:" "}
+.hero.v2{background:linear-gradient(270deg,rgba(10,26,18,.95) 0%,rgba(16,45,31,.90) 42%,rgba(19,56,38,.55) 78%,rgba(22,64,43,.38) 100%),url("hero-desk.jpg") center 60%/cover no-repeat;text-align:right;padding:64px 0 76px}
+.hero.v2 .w{max-width:1120px}
+.hero.v2 .pg{display:none}
+.hero.v2 h1{text-align:right;font-size:clamp(26px,3.6vw,42px);margin-top:18px}
+.hero.v2 .hbadges{justify-content:flex-start;margin:22px 0}
+.hero.v2 p{text-align:right;max-width:560px;margin:0 0 26px}
+.hero.v2 .pbtns{justify-content:flex-start}
+.hero.v2 .hmob{display:none}
+@media(max-width:760px){
+ .hero.v2{padding:0 0 46px;background:linear-gradient(160deg,#12291d 0%,#1f5c3f 70%,#276b48 100%)}
+ .hero.v2 .hmob{display:block;margin:0 -20px 26px;height:220px;overflow:hidden;position:relative}
+ .hero.v2 .hmob img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+ .hero.v2 .hmob:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,41,29,.05) 40%,rgba(18,41,29,.85) 100%)}
+ .hero.v2 h1{font-size:24px;text-wrap:balance}
+ .hero.v2 h1 br{display:none}
+ .hero.v2 .w{padding-top:6px}
+}
+</style></head></head>
 <body>
-<div id="hrbg" aria-hidden="true"><div class="hrbg-grid"></div><div class="hrbg-bars"><i style="--h:34%;--d:11s;--dl:-2s"></i><i style="--h:52%;--d:9.5s;--dl:-4.5s"></i><i style="--h:41%;--d:13s;--dl:-1s"></i><i style="--h:66%;--d:10.5s;--dl:-6s"></i><i style="--h:47%;--d:12s;--dl:-3s"></i><i style="--h:58%;--d:9s;--dl:-7.5s"></i><i style="--h:30%;--d:14s;--dl:-5s"></i><i style="--h:63%;--d:10s;--dl:-8s"></i><i style="--h:44%;--d:11.5s;--dl:-2.5s"></i><i style="--h:55%;--d:9.8s;--dl:-6.5s"></i><i style="--h:36%;--d:12.5s;--dl:-4s"></i><i style="--h:60%;--d:10.8s;--dl:-9s"></i><i style="--h:49%;--d:13.5s;--dl:-3.5s"></i><i style="--h:28%;--d:9.2s;--dl:-7s"></i></div></div>
+
 <header id="nav"><div class="w">
  <a class="nlogo" href="index.html" aria-label="HR بالبلدي - الصفحة الرئيسية"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h48a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H30L16 58V46H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#1f5c3f" stroke="#fff" stroke-width="2"/><path d="M18 27l8 8 14-14" fill="none" stroke="#f28c28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>HR بالبلدي</span></a>
  <nav class="nlinks" aria-label="أقسام الموقع"><a href="#services">خدمات الموارد البشرية</a><a href="#pkgs">الباقات</a><a href="#how">إزاي بنشتغل</a><a href="#faq">أسئلة</a></nav>
  <div class="nact"><a class="ncta" href="#contact">تواصل معنا</a></div>
 </div></header>
-<div class="hero"><i class="pg pg1"></i><i class="pg pg2"></i><svg class="deco" style="left:-60px;top:-60px;width:320px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="3"/></svg><svg class="deco" style="right:-30px;bottom:-30px;width:280px" viewBox="0 0 64 64"><path d="M18 27l8 8 14-14" fill="none" stroke="#f28c28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="w">
+<div class="hero v2"><i class="pg pg1"></i><i class="pg pg2"></i><svg class="deco" style="left:-60px;top:-60px;width:320px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-width="3"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff" stroke-width="3"/></svg><svg class="deco" style="right:-30px;bottom:-30px;width:280px" viewBox="0 0 64 64"><path d="M18 27l8 8 14-14" fill="none" stroke="#f28c28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="w"><div class="hmob"><img src="hero-desk.jpg" alt="مكتب موارد بشرية عليه سير ذاتية"></div>
 <span class="pbadge">حلول سريعة وواضحة</span>
 <h1>خدمات موارد بشرية <span>سريعة وواضحة</span><br>لشركتك الناشئة والمتوسطة</h1>
 <div class="hbadges"><span>التعيينات</span><span>اللوائح والنظم</span><span>المرتبات</span><span>الهيكل والوصف الوظيفي</span><span>تقييم الأداء</span></div>
 <p>سعر ثابت معروف من الأول، ومظبوط على احتياج شركتك.</p>
-<div class="pbtns"><a class="pbtn1" href="#services">اختار خدمتك</a><a class="pbtn2" href="#pkgs">شوف الباقات</a></div></div></div>
-<svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 0C240 48 480 48 720 24S1200 -8 1440 24V0z" fill="#fbf8f1"/></svg>
+<div class="pbtns"><a class="pbtn1" href="#services">اختار خدمتك</a><a class="pbtn2" href="#pkgs">شوف الباقات</a></div></div></div><svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none"><path d="M0 0C240 48 480 48 720 24S1200 -8 1440 24V0z" fill="#fbf8f1"/></svg>
 <section id="services"><div class="cfab" aria-hidden="false">
 <a class="cfab-in" href="hiring-cost.html" aria-label="حاسبة تكلفة التوظيف الغلط"><span class="cfab-face cfab-front"><span class="cfab-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 11h3M8 15h3M8 19h3M14.5 12.5v5M12 15h5"/></svg></span></span><span class="cfab-face cfab-back"><span class="cfab-t">حاسبة تكلفة التوظيف</span></span></a>
 </div><div class="w"><h2>خدمات الموارد البشرية</h2><p class="sub">اختار الخدمة، واملا الطلب، وإحنا بنتواصل معاك.</p>
