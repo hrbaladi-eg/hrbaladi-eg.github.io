@@ -304,7 +304,17 @@ a.frow:hover .fk{color:#ffc98a}
 .svc-more{display:inline-flex;align-items:center;gap:8px;margin:2px 0 16px;color:var(--gd);font-weight:800;font-size:14.5px;text-decoration:none;border-bottom:2px solid var(--o);padding-bottom:2px}
 .svc-more:hover{color:var(--o)}
 @media(max-width:760px){.sb-in{grid-template-columns:1fr}.sb-i{border-left:0;border-bottom:1px solid #eef2ee;padding:15px 18px}.sb-i:last-child{border-bottom:0}.statbar{margin-top:-26px}}
-</style></head>
+</style><style>
+/* mobile: keep every header link inside the screen (no cut-off, no horizontal scroll) */
+@media(max-width:760px){
+ header#nav .nlinks{flex-wrap:wrap;overflow-x:visible;row-gap:6px;gap:4px 6px;padding-bottom:2px}
+ header#nav .nlinks a{font-size:13px;padding:6px 10px}
+}
+@media(max-width:400px){
+ header#nav .nlinks a{font-size:12.5px;padding:5px 9px}
+}
+</style>
+</head>
 <body>
 
 <header id="nav"><div class="w">

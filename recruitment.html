@@ -357,6 +357,16 @@ a.frow:hover .fk{color:#ffc98a}
 @media(max-width:900px){.svcgrid{grid-template-columns:1fr}.aside{position:static}.more .grid{grid-template-columns:1fr}.dmeta{grid-template-columns:1fr}}
 @media(max-width:760px){.shero{padding:18px 0 34px}.shero h1{font-size:25px}.req .card{padding:16px}.deliver{padding:20px}}
 </style>
+<style>
+/* mobile: keep every header link inside the screen (no cut-off, no horizontal scroll) */
+@media(max-width:760px){
+ header#nav .nlinks{flex-wrap:wrap;overflow-x:visible;row-gap:6px;gap:4px 6px;padding-bottom:2px}
+ header#nav .nlinks a{font-size:13px;padding:6px 10px}
+}
+@media(max-width:400px){
+ header#nav .nlinks a{font-size:12.5px;padding:5px 9px}
+}
+</style>
 </head>
 <body>
 
