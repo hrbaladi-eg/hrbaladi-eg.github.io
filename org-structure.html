@@ -1,6 +1,25 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
+<head><style id="splash-css">
+#spl{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 38%,#1f5c3f 0%,#143d2a 72%);opacity:1;transition:opacity .45s ease,visibility .45s ease}
+#spl.spl-out{opacity:0;visibility:hidden}
+#spl .spl-box{position:relative;display:flex;align-items:center;gap:18px;padding:26px 40px;border-radius:26px;color:#fff;font-weight:800;font-size:40px;animation:splPulse 1.4s ease-in-out infinite;will-change:transform}
+#spl .spl-box>svg{width:88px;height:88px;flex:none;filter:drop-shadow(0 0 16px rgba(242,140,40,.5))}
+#spl .spl-shine{position:absolute;inset:0;border-radius:26px;overflow:hidden;pointer-events:none}
+#spl .spl-shine:after{content:"";position:absolute;top:-70%;bottom:-70%;width:34%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:splShine 1.6s ease-in-out infinite}
+@keyframes splPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes splShine{0%{left:-60%}55%,100%{left:125%}}
+@media (prefers-reduced-motion:reduce){#spl .spl-box{animation:none}#spl .spl-shine:after{animation:none}}
+@media (max-width:480px){#spl .spl-box{font-size:26px;gap:12px;padding:18px 26px;border-radius:20px}#spl .spl-box>svg{width:58px;height:58px}#spl .spl-shine{border-radius:20px}}
+</style>
+<script id="splash-boot">
+(function(){try{if(sessionStorage.getItem("hrbSplash"))return;sessionStorage.setItem("hrbSplash","1")}catch(e){}
+var s='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 10h48a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H30L16 58V46H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#1f5c3f" stroke="#fff" stroke-width="2"/><path d="M18 27l8 8 14-14" fill="none" stroke="#f28c28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var d=document.createElement("div");d.id="spl";d.setAttribute("aria-hidden","true");d.innerHTML='<div class="spl-box">'+s+"<span>HR بالبلدي</span><span class=\"spl-shine\"></span></div>";document.documentElement.appendChild(d);
+var done=0;function hide(){if(done)return;done=1;d.className="spl-out";setTimeout(function(){d.parentNode&&d.parentNode.removeChild(d)},650)}
+if(document.readyState==="complete")hide();else window.addEventListener("load",hide);setTimeout(hide,1200)})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
