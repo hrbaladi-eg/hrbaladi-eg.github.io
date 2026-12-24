@@ -25,7 +25,7 @@ if(document.readyState==="complete")hide();else window.addEventListener("load",h
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="favicon.svg">
 <title>المرتبات | HR بالبلدي</title>
-<meta name="description" content="هيكل المرتبات والبدلات وكشف المرتبات الشهري والحوافز والخصومات وتقرير شهري للإدارة، بشكل منظم وواضح.">
+<meta name="description" content="كشف مرتبات شهري PDF جاهز للقبض، والحوافز والخصومات بالتعاون معاكم، وتقرير بأرقام المرتبات والنسب والفرق من شهر لشهر. بسعر شهري ثابت 3,500 جنيه لحد 25 موظف.">
 <meta name="theme-color" content="#1F5B3F">
 <style>html{scroll-behavior:smooth}
 :root{--g:#1f5c3f;--gd:#143d2a;--o:#f28c28;--bg:#f7f5ef;--t:#1d2a24;--m:#5b6a62}
@@ -140,7 +140,7 @@ h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;back
 .toolcard .tc-go{flex:0 0 auto;background:var(--o);color:#1b1206;font-weight:800;font-size:14px;padding:9px 18px;border-radius:99px;text-align:center}
 @media(max-width:560px){.toolcard{flex-wrap:wrap}.toolcard .tc-go{width:100%}}
 
-/* ===== v9: design pass — same treatment as comatrecompany.github.io ===== */
+/* ===== v9: design pass — brand identity refresh ===== */
 :root{--g1:#1f5c3f;--g2:#2a7a52;--ink:#1d2a24;--ink2:#3d4a43;--line:rgba(31,92,63,.14)}
 html{background:#fbf8f1}
 body{background:linear-gradient(180deg,#fbf8f1 0%,#f7f5ef 55%,#f0eee4 100%) fixed}
@@ -386,6 +386,13 @@ a.frow:hover .fk{color:#ffc98a}
  header#nav .nlinks a{font-size:12.5px;padding:5px 9px}
 }
 </style>
+<style>
+/* v9 payroll pricing */
+.pricechip{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:8px 22px;margin:0 0 22px;font-weight:800;font-size:17px;color:#fff}
+.pricechip b{color:#ffb765;font-size:23px;line-height:1}
+.pricechip span{font-weight:600;font-size:14px;color:rgba(255,255,255,.88);border-right:1px solid rgba(255,255,255,.3);padding-right:12px}
+@media(max-width:760px){.pricechip{font-size:15px;padding:7px 16px;gap:8px}.pricechip b{font-size:20px}.pricechip span{font-size:13px;padding-right:10px}}
+</style>
 </head>
 <body>
 
@@ -397,41 +404,43 @@ a.frow:hover .fk{color:#ffc98a}
 <div class="shero"><div class="w">
 <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span class="sep">/</span><a href="index.html#services">خدمات الموارد البشرية</a><span class="sep">/</span><b>المرتبات</b></nav>
 <h1>المرتبات</h1>
-<p>مرتبات شهرية مظبوطة ومنظمة، من غير أخطاء ولا لف ودوران آخر الشهر. كل شهر بتستلم كشف جاهز وتقرير للإدارة.</p>
+<p>مرتبات شهرية مظبوطة ومنظمة، من غير أخطاء ولا لف ودوران آخر الشهر. كل شهر بتستلم كشف جاهز للقبض.</p>
+<div class="pricechip"><b>3,500 جنيه</b> شهرياً <span>ثابت لحد 25 موظف</span></div>
 <div class="pbtns"><a class="pbtn1" href="#request">اطلب الخدمة</a><a class="pbtn2" href="index.html#pkgs">شوف الباقات</a></div>
 </div></div>
 
 <section class="svcbody"><div class="w"><div class="svcgrid">
 <div>
 <h2>الخدمة دي بتعمل إيه</h2>
-<p>بنظبط هيكل المرتبات والبدلات مرة واحدة، وبعدها بنجهز كشف المرتبات كل شهر: الأساسي، البدلات، الحوافز، والخصومات حسب سياسة شركتك، مع تقرير شهري للإدارة.</p>
+<p>بنجهز كشف المرتبات كل شهر: الأساسي والبدلات والخصومات، وبيتسلم PDF جاهز للقبض. ولو طلبت تقرير، بيبقى فيه أرقام المرتبات والنسب والفرق من شهر لشهر.</p>
 <h2>بنشتغل إزاي</h2>
-<p>بنبدأ بهيكل المرتبات والبيانات الأساسية للموظفين، وبعدها بنجهز الكشف الشهري. بتستلم الملفات Excel وPDF، وبتقدر تراجع كل بند قبل الصرف.</p>
+<p>بنبدأ ببيانات الموظفين الأساسية والبدلات، وبعدها بنجهز الكشف الشهري. بتستلمه PDF جاهز للقبض، وبتقدر تراجع كل بند قبل الصرف.</p>
 
 <div class="deliver">
 <h3>إيه اللي هتستلمه بالظبط</h3>
-<p class="dl-sub">كل بند بيتسلم كملف Word وPDF، وتشوف المسودة قبل النسخة النهائية.</p>
+<p class="dl-sub">الكشف بيتسلم PDF جاهز للقبض، وتشوف المسودة قبل النسخة النهائية.</p>
 <ul>
-<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>هيكل المرتبات والبدلات</b><i>الأساسي والبدلات ومكونات كل مرتب مكتوبة وواضحة.</i></li>
-<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>كشف المرتبات الشهري</b><i>جاهز للصرف، Excel وPDF.</i></li>
-<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>الحوافز والخصومات</b><i>محسوبة حسب سياسة شركتك، من غير اجتهاد.</i></li>
-<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>تقارير شهرية للإدارة</b><i>ملخص بأرقام المرتبات والتغييرات في الشهر.</i></li>
+<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>كشف المرتبات الشهري</b><i>PDF جاهز للقبض، فيه الأساسي والبدلات لكل موظف.</i></li>
+<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>الخصومات</b><i>بتتحسب على الحضور والانصراف.</i></li>
+<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>الحوافز</b><i>بتتحدد من إدارة شركتك.</i></li>
+<li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><b>تقرير المرتبات</b><i>أرقام المرتبات والنسب، والفرق من شهر لشهر ومعدل الزيادة.</i></li>
 
 </ul>
 <div class="dmeta">
-<div><span>المدة</span><b>بتتحدد معاك<br><small>حسب عدد الموظفين</small></b></div>
-<div><span>السعر</span><b>عرض سعر ثابت<br><small>حسب عدد الموظفين، قبل ما نبدأ</small></b></div>
-<div><span>طريقة الدفع</span><b>بتتفق في عرض السعر<br><small>قبل ما نبدأ الشغل</small></b></div>
-
+<div><span>المدة</span><b>شهري<br><small>كشف مرتبات كل شهر</small></b></div>
+<div><span>السعر</span><b>3,500 جنيه شهرياً<br><small>ثابت لحد 25 موظف، وبعد كده 100 جنيه لكل موظف زيادة</small></b></div>
+<div><span>طريقة الدفع</span><b>شهري مقدم<br><small>بتتدفع في أول الشهر قبل بدء الشغل</small></b></div>
 </div>
 </div>
-<div class="fit"><h3>الخدمة دي مناسبة لمين؟</h3><ul><li>شركة بتحسب المرتبات على إكسل وبتتعب كل شهر</li><li>شركة بتكبر وعدد الموظفين زاد عن قدرة الحسابات</li><li>شركة عندها حوافز وخصومات مش مكتوبة في مكان واحد</li><li>إدارة عايزة تقرير مرتبات شهري واضح</li></ul></div>
+<div class="fit"><h3>الخدمة دي مناسبة لمين؟</h3><ul><li>شركة بتحسب المرتبات على إكسل وبتتعب كل شهر</li><li>شركة بتكبر وعدد الموظفين زاد عن قدرة الحسابات</li><li>شركة عندها حوافز وخصومات مش مكتوبة في مكان واحد</li><li>إدارة عايزة تشوف أرقام المرتبات والفرق من شهر لشهر</li></ul></div>
 </div>
 <aside class="aside"><div class="acard">
 <h3>الخدمة باختصار</h3>
-<div class="arow"><span>المدة</span><b>بتتحدد معاك</b></div>
-<div class="arow"><span>السعر</span><b>عرض سعر ثابت</b></div>
-<div class="arow"><span>الدفع</span><b>بتتفق في عرض السعر</b></div>
+<div class="arow"><span>السعر</span><b>3,500 جنيه في الشهر</b></div>
+<div class="arow"><span>لحد</span><b>25 موظف</b></div>
+<div class="arow"><span>كل موظف زيادة</span><b>100 جنيه في الشهر</b></div>
+<div class="arow"><span>الدفع</span><b>شهري مقدم</b></div>
+<div class="arow"><span>المدة</span><b>شهري</b></div>
 <a class="btn" href="#request">اطلب الخدمة</a>
 <p class="anote">الاستشارة الأولى مجانية. بنرد خلال يوم عمل.</p>
 </div></aside>
@@ -439,7 +448,7 @@ a.frow:hover .fk{color:#ffc98a}
 
 <section class="req" id="request"><div class="w">
 <h2>اطلب خدمة المرتبات</h2>
-<p class="rlead">املا الطلب وإحنا بنتواصل معاك على واتساب، وبعدها بتاخد عرض سعر ثابت.</p>
+<p class="rlead">املا الطلب وإحنا بنتواصل معاك على واتساب، وبنأكد معاك عدد الموظفين والبداية.</p>
 <div class="card">
 <iframe class="tally" id="tally-pay" src="https://tally.so/embed/jeyEQE?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" width="100%" frameborder="0" marginheight="0" marginwidth="0" title="طلب خدمة المرتبات | HR بالبلدي"></iframe>
 <p class="note">الخدمة بتشتغل على بيانات الموظفين اللي بتوفرها، وبنراجعها معاك قبل أول كشف.</p>
